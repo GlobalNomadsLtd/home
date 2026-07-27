@@ -13,7 +13,7 @@
             --dark-bg: #050014;
         }
 
-        body, html {
+         body, html {
             margin: 0;
             padding: 0;
             height: 100%;
@@ -219,6 +219,35 @@
     
     <div class="grid-bg">
         <div class="grid-plane"></div>
+    </div>
+
+    <!-- Restoring the Main Emblem and Banner -->
+    <div id="emblem" class="emblem-container">
+        <svg class="w-full max-w-[180px] md:max-w-[250px] drop-shadow-[0_0_15px_rgba(255,0,255,0.8)]" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="sunGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#ff00ff" />
+                    <stop offset="40%" stop-color="#ffdf00" />
+                    <stop offset="100%" stop-color="#ff00ff" />
+                </linearGradient>
+                <linearGradient id="mtnGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#1a0033" />
+                    <stop offset="100%" stop-color="#00ffff" />
+                </linearGradient>
+            </defs>
+            <polygon points="50,10 150,10 190,50 190,150 150,190 50,190 10,150 10,50" fill="rgba(5,0,20,0.8)" stroke="#00ffff" stroke-width="3"/>
+            <circle cx="100" cy="100" r="70" fill="url(#sunGrad)"/>
+            <rect x="25" y="105" width="150" height="3" fill="#050014"/>
+            <rect x="25" y="115" width="150" height="4" fill="#050014"/>
+            <rect x="25" y="127" width="150" height="5" fill="#050014"/>
+            <rect x="25" y="142" width="150" height="6" fill="#050014"/>
+            <path d="M 25,165 L 100,55 L 135,110 L 165,75 L 175,165 Z" fill="url(#mtnGrad)" stroke="#00ffff" stroke-width="2"/>
+        </svg>
+        
+        <div class="retro-box mt-4 md:mt-2">
+            <div class="chrome-text whitespace-nowrap">GLOBAL NOMADS</div>
+            <div class="subtitle">LTD.</div>
+        </div>
     </div>
 
     <div id="start-btn" class="start-btn absolute bottom-[30%] md:bottom-[32%] left-1/2 -translate-x-1/2 text-xs sm:text-sm md:text-xl animate-pulse cursor-pointer tracking-widest whitespace-nowrap z-30" onclick="startGame()">
