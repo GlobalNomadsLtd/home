@@ -3,203 +3,258 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Global Nomads Ltd | Creating and Reinventing Apps for All!</title>
+    <title>GLOBAL NOMADS LTD - 80s Theme</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
     <style>
-        /* Base Styles - Clean solid background */
-        body {
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        :root {
+            --neon-cyan: #00ffff;
+            --neon-pink: #ff00ff;
+            --dark-bg: #050014;
+        }
+
+        body, html {
             margin: 0;
             padding: 0;
-            background-color: #fdfdfd;
-            color: #1a0f3c;
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
+            height: 100%;
+            overflow: hidden;
+            background-color: var(--dark-bg);
+            font-family: 'Press Start 2P', monospace;
+            user-select: none;
         }
 
-        /* Banner Header - Maintained at 50% */
-        header {
-            width: 100%;
+        .sky-bg {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 55%;
+            background: linear-gradient(to bottom, #02000a 0%, #1a0033 100%);
+            z-index: 1;
+        }
+
+        .stars {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 4px);
+            background-size: 150px 150px;
+            background-position: 0 0, 75px 75px;
+            opacity: 0.3;
+        }
+
+        .synth-sun {
+            position: absolute;
+            bottom: 0; left: 50%; 
+            transform: translate(-50%, 35%);
+            width: 300px; height: 300px;
+            border-radius: 50%;
+            background: linear-gradient(to bottom, #ffdf00 0%, #ff00ff 100%);
+            box-shadow: 0 0 60px #ff00ff;
+            -webkit-mask-image: linear-gradient(to bottom, black 50%, transparent 50%),
+                                repeating-linear-gradient(to bottom, black 0px, black 4px, transparent 4px, transparent 8px);
+            mask-image: linear-gradient(to bottom, black 50%, transparent 50%),
+                        repeating-linear-gradient(to bottom, black 0px, black 4px, transparent 4px, transparent 8px);
+            z-index: 2;
+        }
+
+        .grid-bg {
+            position: absolute;
+            bottom: 0; left: 0; width: 100%; height: 45%;
+            background-color: #050014;
+            border-top: 3px solid var(--neon-cyan);
+            box-shadow: 0 -5px 20px var(--neon-cyan);
+            overflow: hidden;
+            z-index: 3;
+            perspective: 600px;
+        }
+
+        .grid-plane {
+            position: absolute;
+            width: 200%; height: 200%;
+            bottom: -50%; left: -50%;
+            background-image: 
+                linear-gradient(var(--neon-pink) 2px, transparent 2px),
+                linear-gradient(90deg, var(--neon-pink) 2px, transparent 2px);
+            background-size: 60px 60px;
+            transform: rotateX(75deg);
+            animation: grid-scroll 1s linear infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes grid-scroll {
+            0% { transform: rotateX(75deg) translateY(0); }
+            100% { transform: rotateX(75deg) translateY(60px); }
+        }
+
+        .emblem-container {
+            position: absolute; top: 40%; left: 50%; transform: translate(-50%, -50%);
+            z-index: 10; display: flex; flex-direction: column; align-items: center;
+            animation: bob 3s ease-in-out infinite;
+        }
+
+        @keyframes bob { 0%, 100% { transform: translate(-50%, -50%); } 50% { transform: translate(-50%, -45%); } }
+
+        .chrome-text {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 2rem;
+            background: linear-gradient(to bottom, #ffffff 0%, #a0a0a0 45%, #202020 50%, #ff00ff 55%, #00ffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 5px rgba(0,255,255,0.5));
+            margin-bottom: -5px;
+            letter-spacing: 2px;
             text-align: center;
-            padding: 3rem 0 1rem;
+            white-space: nowrap;
         }
 
-        .header-banner {
-            max-width: 50%;
-            height: auto;
-            display: block;
-            margin: 0 auto;
+        @media (min-width: 768px) {
+            .chrome-text { font-size: 3.5rem; }
         }
 
-        /* Main Layout - 3 Column Setup for Symmetrical Images */
-        main {
-            width: 100%;
-            max-width: 1400px; /* Widened to fit the side images comfortably */
-            margin: 0 auto;
-            padding: 2rem 2rem 4rem;
-            box-sizing: border-box;
-            flex: 1;
-        }
-
-        .content-wrapper {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 2rem;
-            width: 100%;
-        }
-
-        /* Side Image Containers - Centralized in their space */
-        .flank {
-            flex: 1;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .side-image {
-            width: 100%;
-            max-width: 350px; /* Controls how large the side images get */
-            height: auto;
-            display: block;
-        }
-
-        .image-right {
-            transform: scaleX(-1); /* Flips the right image for perfect symmetry */
-        }
-
-        /* Center Text Content */
-        .center-text {
-            flex: 1.5; /* Gives the text slightly more room than the images */
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+        .retro-box {
+            position: relative; 
+            background: rgba(10, 0, 30, 0.8);
+            border: 2px solid var(--neon-cyan);
+            border-radius: 5px;
+            padding: 15px 40px; 
             text-align: center;
+            transform: rotate(-2deg); 
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.4), inset 0 0 10px rgba(0, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            margin-top: -30px;
         }
 
-        /* Prominent Tagline - One Line, Same Color */
-        .tagline {
-            font-size: 2.2rem;
-            font-weight: 700;
-            color: #0ea5e9; /* Unified light blue color */
-            margin-bottom: 2.5rem;
-            white-space: nowrap; /* Forces text to stay on one line */
-            letter-spacing: -0.5px;
+        .subtitle {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.8rem;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 5px var(--neon-cyan);
         }
 
-        /* Address Formatting */
-        .address-container {
-            display: inline-block;
-            text-align: left; /* Keeps the text aligned left within its center block */
-            font-size: 1.2rem;
-            line-height: 1.8;
-            margin-bottom: 1.5rem;
+        .scanlines {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.2));
+            background-size: 100% 4px;
+            z-index: 100;
+            pointer-events: none;
         }
 
-        .blue-line {
-            color: #0ea5e9;
+        #main-menu {
+            position: absolute; top: 0; left: 0; right: 0; bottom: 0; 
+            background: rgba(5, 0, 20, 0.9);
+            z-index: 50; display: flex; flex-direction: column; justify-content: center; align-items: center;
+            opacity: 0; pointer-events: none; transition: opacity 0.5s ease;
+            backdrop-filter: blur(8px);
         }
 
-        .orange-line {
-            color: #ea580c;
+        #main-menu.active { opacity: 1; pointer-events: auto; }
+        
+        .dropdown { position: relative; display: inline-block; margin-bottom: 2rem; }
+        .dropdown-content { 
+            display: none; position: absolute; 
+            background: rgba(0, 0, 0, 0.9); 
+            border: 2px solid var(--neon-cyan);
+            box-shadow: 0 0 15px var(--neon-cyan);
+            min-width: 250px; z-index: 1; 
+            left: 100%; 
+            top: 0;
+            margin-left: 10px;
         }
 
-        /* Clickable Surround for Email */
-        .email-button {
-            display: inline-block;
-            padding: 12px 28px;
-            margin: 1rem 0 2rem;
-            background-color: transparent;
-            border: 2px solid #ea580c;
-            border-radius: 8px;
-            color: #ea580c;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 1.1rem;
-            transition: all 0.2s ease;
+        /* Invisible bridge to keep hover active when moving mouse to the side menu */
+        .dropdown-content::before {
+            content: '';
+            position: absolute;
+            left: -15px;
+            top: 0;
+            width: 15px;
+            height: 100%;
         }
 
-        .email-button:hover {
-            background-color: #ea580c;
-            color: #ffffff;
-            box-shadow: 0 4px 12px rgba(234, 88, 12, 0.2);
+        .dropdown:hover .dropdown-content { display: block; }
+
+        .menu-item { 
+            color: #fff; padding: 15px 30px; cursor: pointer; font-size: 1.2rem; 
+            text-shadow: 0 0 5px var(--neon-pink);
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+        .menu-item:hover { 
+            color: var(--neon-cyan); 
+            text-shadow: 0 0 10px var(--neon-cyan);
+            border: 2px solid var(--neon-cyan);
+            background: rgba(0, 255, 255, 0.1);
         }
 
-        /* Company Number */
-        .company-number {
-            font-size: 1rem;
-            color: #6b7280;
-        }
-
-        /* Mobile Responsiveness */
-        @media (max-width: 1024px) {
-            .tagline {
-                font-size: 1.8rem;
-            }
-            .side-image {
-                max-width: 250px;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .content-wrapper {
-                flex-direction: column; /* Stacks everything vertically on phones */
-            }
-            .tagline {
-                font-size: 1.5rem;
-                white-space: normal; /* Allows tagline to wrap on small screens so it doesn't break */
-            }
-            .header-banner {
-                max-width: 80%;
-            }
-            .flank {
-                margin: 2rem 0; /* Adds spacing when stacked */
-            }
-            .image-right {
-                transform: none; /* Removes flip on mobile stacking */
-            }
+        .start-btn {
+            color: var(--neon-pink);
+            text-shadow: 0 0 10px var(--neon-pink);
         }
     </style>
 </head>
 <body>
+    <div class="scanlines"></div>
 
-    <header>
-        <img src="global-nomads-banner.png" alt="Global Nomads Ltd Banner" class="header-banner">
-    </header>
+    <div class="sky-bg">
+        <div class="stars"></div>
+        <div class="synth-sun"></div>
+    </div>
+    
+    <div class="grid-bg">
+        <div class="grid-plane"></div>
+    </div>
 
-    <main>
-        <div class="content-wrapper">
-            
-            <div class="flank">
-                <img src="retro-laptop.png" alt="Retro Laptop Side" class="side-image">
-            </div>
+    <div class="emblem-container" id="emblem">
+        <!-- Retro glowing triangle/wings emblem -->
+        <svg width="250" height="180" viewBox="0 0 250 180" fill="none" xmlns="http://www.w3.org/2000/svg" class="drop-shadow-[0_0_15px_rgba(255,0,255,0.6)]">
+            <!-- Wings -->
+            <path d="M125 90 L20 30 L0 80 L80 130 Z" fill="rgba(0,255,255,0.1)" stroke="#00ffff" stroke-width="3"/>
+            <path d="M125 90 L230 30 L250 80 L170 130 Z" fill="rgba(0,255,255,0.1)" stroke="#00ffff" stroke-width="3"/>
+            <!-- Triangle -->
+            <path d="M125 10 L210 160 L40 160 Z" fill="rgba(255,0,255,0.2)" stroke="#ff00ff" stroke-width="4"/>
+            <!-- Inner grid/lines inside triangle -->
+            <line x1="85" y1="80" x2="165" y2="80" stroke="#ff00ff" stroke-width="2"/>
+            <line x1="65" y1="110" x2="185" y2="110" stroke="#ff00ff" stroke-width="2"/>
+            <line x1="45" y1="140" x2="205" y2="140" stroke="#ff00ff" stroke-width="2"/>
+        </svg>
 
-            <div class="center-text">
-                <div class="tagline">
-                    Creating and Reinventing Apps for All!
-                </div>
-
-                <div class="address-container">
-                    <span class="blue-line">167-169 Great Portland Street,</span><br>
-                    <span class="orange-line">5th Floor,</span><br>
-                    <span class="blue-line">London,</span><br>
-                    <span class="orange-line">W1W 5PF.</span><br>
-                    <span class="blue-line">UK</span>
-                </div>
-                
-                <a href="mailto:info@globalnomads.co.uk" class="email-button">info@globalnomads.co.uk</a>
-                
-                <div class="company-number">
-                    Companies House Number: 13058694
-                </div>
-            </div>
-
-            <div class="flank">
-                <img src="retro-laptop.png" alt="Retro Laptop Side" class="side-image image-right">
-            </div>
-
+        <div class="retro-box">
+            <div class="chrome-text">GLOBAL NOMADS LTD</div>
+            <div class="subtitle mt-2">SYSTEM ONLINE</div>
         </div>
-    </main>
+    </div>
 
+    <div id="start-btn" class="start-btn absolute bottom-16 md:bottom-24 left-1/2 -translate-x-1/2 text-sm md:text-xl animate-pulse cursor-pointer tracking-widest whitespace-nowrap z-20" onclick="startGame()">
+        PRESS START BUTTON
+    </div>
+
+    <div id="main-menu">
+        <h2 class="chrome-text mb-12">STAGE SELECT</h2>
+        <div class="dropdown">
+            <div class="menu-item">DESTINATIONS ▶</div>
+            <div class="dropdown-content">
+                <a href="https://globalnomadsltd.github.io/autoquest/" target="_blank" class="block p-4 text-white hover:text-cyan-400 hover:bg-gray-800 font-sans text-sm tracking-widest uppercase">AutoQuest</a>
+            </div>
+        </div>
+        <div class="menu-item" onclick="alert('Module Loading...')">ABOUT US</div>
+        <div class="menu-item mt-4 text-gray-400 text-sm" onclick="goBack()">BACK TO START</div>
+    </div>
+
+    <script>
+        function startGame() {
+            document.getElementById('start-btn').style.display = 'none';
+            document.getElementById('emblem').style.transition = 'all 1s ease-in-out';
+            document.getElementById('emblem').style.opacity = '0';
+            setTimeout(() => document.getElementById('main-menu').classList.add('active'), 800);
+        }
+
+        function goBack() {
+            document.getElementById('main-menu').classList.remove('active');
+            setTimeout(() => {
+                document.getElementById('emblem').style.opacity = '1';
+                setTimeout(() => {
+                    document.getElementById('start-btn').style.display = 'block';
+                }, 1000);
+            }, 500);
+        }
+    </script>
 </body>
 </html>
