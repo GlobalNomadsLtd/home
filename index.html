@@ -238,14 +238,14 @@
         </div>
     </div>
 
-    <div id="start-btn" class="start-btn absolute bottom-16 md:bottom-24 left-1/2 -translate-x-1/2 text-xs sm:text-sm md:text-xl animate-pulse cursor-pointer tracking-widest whitespace-nowrap z-20" onclick="startGame()">
+    <div id="start-btn" class="start-btn absolute bottom-[47%] md:bottom-[48%] left-1/2 -translate-x-1/2 text-xs sm:text-sm md:text-xl animate-pulse cursor-pointer tracking-widest whitespace-nowrap z-30" onclick="startGame()">
         PRESS START BUTTON
     </div>
 
     <div id="main-menu">
         <h2 class="chrome-text mb-12 px-4">STAGE SELECT</h2>
-        <div class="dropdown">
-            <div class="menu-item" tabindex="0">DESTINATIONS <span class="md:hidden">▼</span><span class="hidden md:inline">▶</span></div>
+        <div class="dropdown" id="dest-wrapper">
+            <div class="menu-item" onclick="toggleDropdown()">DESTINATIONS <span class="md:hidden">▼</span><span class="hidden md:inline">▶</span></div>
             <div class="dropdown-content">
                 <a href="https://globalnomadsltd.github.io/autoquest/" target="_blank" class="block p-4 text-white hover:text-cyan-400 hover:bg-gray-800 font-sans text-sm tracking-widest uppercase text-center md:text-left">AutoQuest</a>
             </div>
@@ -270,6 +270,12 @@
                     document.getElementById('start-btn').style.display = 'block';
                 }, 1000);
             }, 500);
+        }
+
+        function toggleDropdown() {
+            if (window.innerWidth < 768) {
+                document.getElementById('dest-wrapper').classList.toggle('mobile-open');
+            }
         }
     </script>
 </body>
