@@ -21,11 +21,12 @@
             background-color: var(--dark-bg);
             font-family: 'Press Start 2P', monospace;
             user-select: none;
+            touch-action: manipulation;
         }
 
         .sky-bg {
             position: absolute;
-            top: 0; left: 0; width: 100%; height: 55%;
+            top: 0; left: 0; width: 100%; height: 60%;
             background: linear-gradient(to bottom, #02000a 0%, #1a0033 100%);
             z-index: 1;
         }
@@ -55,7 +56,7 @@
 
         .grid-bg {
             position: absolute;
-            bottom: 0; left: 0; width: 100%; height: 45%;
+            bottom: 0; left: 0; width: 100%; height: 40%;
             background-color: #050014;
             border-top: 3px solid var(--neon-cyan);
             box-shadow: 0 -5px 20px var(--neon-cyan);
@@ -83,7 +84,7 @@
         }
 
         .emblem-container {
-            position: absolute; top: 40%; left: 50%; transform: translate(-50%, -50%);
+            position: absolute; top: 34%; left: 50%; transform: translate(-50%, -50%);
             z-index: 10; display: flex; flex-direction: column; align-items: center;
             animation: bob 3s ease-in-out infinite;
             width: 100%;
@@ -122,6 +123,7 @@
         }
 
         @media (min-width: 768px) {
+            .emblem-container { top: 40%; }
             .retro-box { padding: 15px 40px; margin-top: -30px; width: auto; max-width: 90vw; }
         }
 
@@ -183,9 +185,10 @@
                 width: 15px;
                 height: 100%;
             }
+            .dropdown:hover .dropdown-content, .dropdown:focus-within .dropdown-content { display: block; }
         }
 
-        .dropdown:hover .dropdown-content, .dropdown:focus-within .dropdown-content { display: block; }
+        .dropdown.mobile-open .dropdown-content { display: block; }
 
         .menu-item { 
             color: #fff; padding: 15px 30px; cursor: pointer; font-size: 1.2rem; 
@@ -220,7 +223,7 @@
 
     <div class="emblem-container" id="emblem">
         <!-- Retro glowing triangle/wings emblem -->
-        <svg width="100%" height="auto" style="max-width: 250px;" viewBox="0 0 250 180" fill="none" xmlns="http://www.w3.org/2000/svg" class="drop-shadow-[0_0_15px_rgba(255,0,255,0.6)]">
+        <svg viewBox="0 0 250 180" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto max-w-[180px] md:max-w-[250px] drop-shadow-[0_0_15px_rgba(255,0,255,0.6)]">
             <!-- Wings -->
             <path d="M125 90 L20 30 L0 80 L80 130 Z" fill="rgba(0,255,255,0.1)" stroke="#00ffff" stroke-width="3"/>
             <path d="M125 90 L230 30 L250 80 L170 130 Z" fill="rgba(0,255,255,0.1)" stroke="#00ffff" stroke-width="3"/>
