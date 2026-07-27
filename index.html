@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>GLOBAL NOMADS LTD</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
@@ -86,6 +86,8 @@
             position: absolute; top: 40%; left: 50%; transform: translate(-50%, -50%);
             z-index: 10; display: flex; flex-direction: column; align-items: center;
             animation: bob 3s ease-in-out infinite;
+            width: 100%;
+            max-width: 100vw;
         }
 
         @keyframes bob { 0%, 100% { transform: translate(-50%, -50%); } 50% { transform: translate(-50%, -45%); } }
@@ -93,7 +95,7 @@
         .chrome-text {
             font-family: 'Orbitron', sans-serif;
             font-weight: 900;
-            font-size: clamp(1.2rem, 6vw, 3.5rem);
+            font-size: clamp(1rem, 5vw, 3.5rem);
             background: linear-gradient(to bottom, #ffffff 0%, #a0a0a0 45%, #202020 50%, #ff00ff 55%, #00ffff 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -109,17 +111,18 @@
             background: rgba(10, 0, 30, 0.8);
             border: 2px solid var(--neon-cyan);
             border-radius: 5px;
-            padding: 10px 20px; 
+            padding: 10px; 
             text-align: center;
             transform: rotate(-2deg); 
             box-shadow: 0 0 20px rgba(0, 255, 255, 0.4), inset 0 0 10px rgba(0, 255, 255, 0.2);
             backdrop-filter: blur(5px);
             margin-top: -15px;
-            max-width: 90vw;
+            width: 92%;
+            max-width: 450px;
         }
 
         @media (min-width: 768px) {
-            .retro-box { padding: 15px 40px; margin-top: -30px; }
+            .retro-box { padding: 15px 40px; margin-top: -30px; width: auto; max-width: 90vw; }
         }
 
         .subtitle {
@@ -132,7 +135,7 @@
 
         .scanlines {
             position: fixed;
-            top: 0; left: 0; width: 100vw; height: 100vh;
+            top: 0; left: 0; width: 100%; height: 100%;
             background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.2));
             background-size: 100% 4px;
             z-index: 100;
@@ -235,7 +238,7 @@
         </div>
     </div>
 
-    <div id="start-btn" class="start-btn absolute bottom-16 md:bottom-24 left-1/2 -translate-x-1/2 text-sm md:text-xl animate-pulse cursor-pointer tracking-widest whitespace-nowrap z-20" onclick="startGame()">
+    <div id="start-btn" class="start-btn absolute bottom-16 md:bottom-24 left-1/2 -translate-x-1/2 text-xs sm:text-sm md:text-xl animate-pulse cursor-pointer tracking-widest whitespace-nowrap z-20" onclick="startGame()">
         PRESS START BUTTON
     </div>
 
